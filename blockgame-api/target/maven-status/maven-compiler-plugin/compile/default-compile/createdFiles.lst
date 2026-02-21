@@ -1,0 +1,16 @@
+com\blockgame\repository\GameSessionRepository.class
+com\blockgame\dto\PlayerStatsResponse.class
+com\blockgame\BlockGameApiApplication.class
+com\blockgame\config\CorsConfig.class
+com\blockgame\entity\Player.class
+com\blockgame\dto\LoginRequest.class
+com\blockgame\controller\LeaderboardController.class
+com\blockgame\dto\OverviewStatsResponse.class
+com\blockgame\repository\PlayerRepository.class
+com\blockgame\controller\PlayerController.class
+com\blockgame\service\PlayerService.class
+com\blockgame\dto\LeaderboardEntry.class
+com\blockgame\dto\ScoreSubmitRequest.class
+com\blockgame\service\LeaderboardService.class
+com\blockgame\dto\RegisterRequest.class
+com\blockgame\entity\GameSession.class
