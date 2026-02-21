@@ -24,14 +24,20 @@ class AppTheme {
   static const Color dialogBackground = Color(0xFF3E2723);
   static const Color dividerColor = Color(0xFF6D4C41);
 
-  // Block wood colors (6 variations)
-  static const List<Color> woodColors = [
-    Color(0xFFD4A574), // Light pine
-    Color(0xFFC19A6B), // Camel wood
-    Color(0xFFB5865A), // Medium oak
-    Color(0xFFA0522D), // Sienna
-    Color(0xFF8B4513), // Saddle brown
-    Color(0xFFDAA520), // Goldenrod
+  // Block colors (diverse palette)
+  static const List<Color> blockColors = [
+    Color(0xFFFFD700), // Vàng ánh kim
+    Color(0xFF4FC3F7), // Xanh dương
+    Color(0xFFFF8A65), // Cam
+    Color(0xFFEF5350), // Đỏ san hô
+    Color(0xFF81C784), // Xanh lá nhạt
+    Color(0xFFBA68C8), // Tím lavender
+    Color(0xFFF06292), // Hồng đậm
+    Color(0xFF26A69A), // Ngọc lục bảo
+    Color(0xFF42A5F5), // Xanh cobalt
+    Color(0xFFFF7043), // Cam đậm
+    Color(0xFF66BB6A), // Xanh lá đậm
+    Color(0xFF7E57C2), // Tím đậm
   ];
 
   // Hover/preview colors

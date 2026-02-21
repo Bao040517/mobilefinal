@@ -10,6 +10,7 @@ class BlockWidget extends StatelessWidget {
   final BlockShape? block;
   final int index;
   final double scaleFactor;
+  final double? boardCellSize;
   final bool canPlace;
 
   const BlockWidget({
@@ -18,6 +19,7 @@ class BlockWidget extends StatelessWidget {
     required this.index,
     this.scaleFactor = 1.0,
     this.canPlace = true,
+    this.boardCellSize,
   });
 
   @override
@@ -36,13 +38,8 @@ class BlockWidget extends StatelessWidget {
     }
 
     // Support BOTH tap-to-select AND drag
-    // Calculate actual board cell size for accurate feedback
-    double boardCellSize = 45.0; // fallback
-    final gridBox =
-        game.boardGridKey.currentContext?.findRenderObject() as RenderBox?;
-    if (gridBox != null) {
-      boardCellSize = gridBox.size.width / 8; // boardSize = 8
-    }
+    // Use the actual board cell size stored in controller
+    final effectiveCellSize = game.boardCellSize;
 
     return GestureDetector(
       onTap: () => game.selectBlock(index),
@@ -51,14 +48,14 @@ class BlockWidget extends StatelessWidget {
         dragAnchorStrategy: pointerDragAnchorStrategy,
         feedback: Transform.translate(
           offset: Offset(
-            -(block!.cols * boardCellSize) / 2,
-            -(block!.rows * boardCellSize) / 2,
+            -(block!.cols * effectiveCellSize) / 2,
+            -(block!.rows * effectiveCellSize) / 2,
           ),
           child: Material(
             color: Colors.transparent,
             child: Opacity(
-              opacity: 0.7,
-              child: _buildFeedbackShape(block!, boardCellSize),
+              opacity: 0.85,
+              child: _buildFeedbackShape(block!, effectiveCellSize),
             ),
           ),
         ),

@@ -23,6 +23,7 @@ class GameBoard extends StatelessWidget {
             child: LayoutBuilder(
               builder: (context, constraints) {
                 final cellSize = constraints.maxWidth / BoardModel.boardSize;
+                game.boardCellSize = cellSize;
                 // DragTarget wraps the grid for hover preview ONLY
                 // Actual placement is done via Draggable.onDragEnd
                 return DragTarget<Map<String, dynamic>>(
@@ -175,6 +176,11 @@ class GameBoard extends StatelessWidget {
       }
     }
 
+    // Check if this cell is in a row/col that will be cleared
+    final isClearPreview =
+        game.previewClearRows.contains(row) ||
+        game.previewClearCols.contains(col);
+
     Color cellColor;
     if (isFilled) {
       cellColor = Color(game.board.colorGrid[row][col]);
@@ -212,8 +218,12 @@ class GameBoard extends StatelessWidget {
             margin: const EdgeInsets.all(1),
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(3),
-              color: isFilled ? null : cellColor,
-              boxShadow: isFilled
+              color: (isClearPreview && game.hoverBlock != null)
+                  ? game.hoverBlock!.color
+                  : isFilled
+                  ? null
+                  : cellColor,
+              boxShadow: (isClearPreview && game.hoverBlock != null) || isFilled
                   ? [
                       BoxShadow(
                         color: Colors.black.withValues(alpha: 0.3),
@@ -223,10 +233,23 @@ class GameBoard extends StatelessWidget {
                     ]
                   : null,
             ),
-            child: isFilled
+            child: (isClearPreview && game.hoverBlock != null)
+                // Clear preview: paint entire cell solid with block color
                 ? ClipRRect(
                     borderRadius: BorderRadius.circular(3),
                     child: CustomPaint(
+                      size: Size(cellSize, cellSize),
+                      painter: WoodPainter(
+                        baseColor: game.hoverBlock!.color,
+                        seed: row * BoardModel.boardSize + col,
+                      ),
+                    ),
+                  )
+                : isFilled
+                ? ClipRRect(
+                    borderRadius: BorderRadius.circular(3),
+                    child: CustomPaint(
+                      size: Size(cellSize, cellSize),
                       painter: WoodPainter(
                         baseColor: cellColor,
                         seed: row * BoardModel.boardSize + col,

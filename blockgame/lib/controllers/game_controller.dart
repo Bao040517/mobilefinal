@@ -27,6 +27,10 @@ class GameController extends ChangeNotifier {
   BlockShape? hoverBlock;
   bool hoverValid = false;
 
+  // Preview: which rows/cols will be cleared if block is placed
+  Set<int> previewClearRows = {};
+  Set<int> previewClearCols = {};
+
   // Selected block index (for tap-to-place)
   int? selectedBlockIndex;
 
@@ -36,6 +40,9 @@ class GameController extends ChangeNotifier {
 
   // Board GlobalKey for position calculation
   final GlobalKey boardGridKey = GlobalKey();
+
+  // Actual cell size from board layout (set by GameBoard)
+  double boardCellSize = 45.0;
 
   GameController() {
     _loadHighScore();
@@ -203,6 +210,34 @@ class GameController extends ChangeNotifier {
     hoverCol = col;
     hoverBlock = block;
     hoverValid = board.canPlace(block, row, col);
+
+    // Calculate which rows/cols would be cleared if placed here
+    previewClearRows = {};
+    previewClearCols = {};
+    if (hoverValid) {
+      // Simulate placing the block temporarily
+      for (int r = 0; r < block.rows; r++) {
+        for (int c = 0; c < block.cols; c++) {
+          if (block.shape[r][c]) {
+            board.grid[row + r][col + c] = 1;
+          }
+        }
+      }
+
+      // Check which rows/cols become full
+      previewClearRows = board.getFullRows().toSet();
+      previewClearCols = board.getFullCols().toSet();
+
+      // Undo the simulated placement
+      for (int r = 0; r < block.rows; r++) {
+        for (int c = 0; c < block.cols; c++) {
+          if (block.shape[r][c]) {
+            board.grid[row + r][col + c] = 0;
+          }
+        }
+      }
+    }
+
     notifyListeners();
   }
 
@@ -212,6 +247,8 @@ class GameController extends ChangeNotifier {
     hoverCol = null;
     hoverBlock = null;
     hoverValid = false;
+    previewClearRows = {};
+    previewClearCols = {};
     notifyListeners();
   }
 
